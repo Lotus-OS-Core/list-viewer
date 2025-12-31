@@ -1,0 +1,334 @@
+.\" Man page for li
+.\"
+.\" Copyright (c) 2025 Lotus-OS Core
+.\" Licensed under MIT License
+.\"
+.TH LI 1 "December 2025" "li v2.0.0" "User Commands"
+.SH NAME
+li \- list directory contents with style
+.SH SYNOPSIS
+.B li
+[\fIOPTION\fR]... [\fIFILE\fR]...
+.SH DESCRIPTION
+.PP
+\fBli\fR is a modern, feature-rich replacement for the traditional \fBls\fR command.
+It provides enhanced formatting options, beautiful color output, file type icons,
+and multiple display modes for listing directory contents.
+.PP
+List information about the FILEs (the current directory by default).
+Sort entries alphabetically if none of \fB\-cftuvSUX\fR nor \fB\-\-sort\fR is specified.
+.PP
+Mandatory arguments to long options are mandatory for short options too.
+.SH OPTIONS
+.SS "Basic Options"
+.TP
+\fB\-\-help\fR
+Display this help message and exit.
+.TP
+\fB\-v\fR, \fB\-\-version\fR
+Display version information and exit.
+.TP
+\fB\-c\fR, \fB\-\-config\fR \fIFILE\fR
+Use custom configuration file.
+.TP
+\fB\-a\fR, \fB\-\-all\fR
+Do not ignore entries starting with '.'.
+.TP
+\fB\-A\fR, \fB\-\-almost\-all\fR
+Do not list implied '.' and '..'.
+.SS "Display Modes"
+.TP
+\fB\-l\fR
+Use a long listing format.
+.TP
+\fB\-1\fR
+List one file per line.
+.TP
+\fB\-C\fR
+List entries in columns.
+.TP
+\fB\-x\fR
+List entries by lines instead of by columns.
+.TP
+\fB\-g\fR
+Like \fB\-l\fR, but omit owner.
+.TP
+\fB\-o\fR
+Like \fB\-l\fR, but omit group.
+.TP
+\fB\-n\fR, \fB\-\-table\fR
+Table format with name and size.
+.TP
+\fB\-N\fR, \fB\-\-two\-column\fR
+Compact two-column format.
+.TP
+\fB\-T\fR, \fB\-\-table\-meta\fR
+Table with metadata.
+.SS "Special Display Modes"
+.TP
+\fB\-k\fR, \fB\-\-tree\fR
+Display as tree structure.
+.TP
+\fB\-K\fR
+Tree view with file sizes.
+.TP
+\fB\-z\fR
+Zebra striped long listing.
+.TP
+\fB\-Z\fR
+Zebra with metadata.
+.SS "Sorting Options"
+.TP
+\fB\-s\fR, \fB\-\-sort\fR=\fIWORD\fR
+Sort by: name, size, time, extension, type.
+.TP
+\fB\-r\fR, \fB\-\-reverse\fR
+Reverse sort order.
+.TP
+\fB\-t\fR
+Sort by modification time, newest first.
+.TP
+\fB\-S\fR
+Sort by file size, largest first.
+.TP
+\fB\-X\fR
+Sort alphabetically by entry extension.
+.TP
+\fB\-d\fR, \fB\-\-dirs\-first\fR
+List directories before files.
+.TP
+\fB\-\-group\-directories\-first\fR
+Same as \fB\-\-dirs\-first\fR.
+.SS "File Information"
+.TP
+\fB\-i\fR, \fB\-\-inode\fR
+Print inode number.
+.TP
+\fB\-h\fR, \fB\-H\fR, \fB\-\-human\-readable\fR
+Print sizes in human readable format (e.g., 1K, 1M, 1G).
+.TP
+\fB\-\-si\fR
+Like \fB\-H\fR but use 1000 instead of 1024.
+.TP
+\fB\-\-time\-style\fR=\fISTYLE\fR
+Time format: full-iso, long-iso, iso, relative.
+.SS "Visual Enhancements"
+.TP
+\fB\-\-no\-icons\fR
+Disable file type icons.
+.TP
+\fB\-\-icons\fR=\fIWHEN\fR
+When to show icons: always, auto, never.
+.TP
+\fB\-\-color\fR=\fIWHEN\fR
+When to colorize: always, auto, never.
+.TP
+\fB\-\-color\-dirs\fR=\fICOLOR\fR
+Color for directories.
+.TP
+\fB\-\-color\-files\fR=\fICOLOR\fR
+Color for regular files.
+.TP
+\fB\-F\fR, \fB\-\-classify\fR
+Append indicator (one of */=>@|) to entries.
+.TP
+\fB\-\-indicator\-style\fR=\fISTYLE\fR
+Add /=@| to directories: none, slash, file-type, classify.
+.SS "Git Integration"
+.TP
+\fB\-\-git\fR
+Show git status.
+.TP
+\fB\-\-no\-git\fR
+Disable git integration.
+.SS "Other Options"
+.TP
+\fB\-\-stats\fR
+Show summary statistics.
+.TP
+\fB\-R\fR, \fB\-\-recursive\fR
+Recursively list directories.
+.TP
+\fB\-f\fR
+Do not sort, enable \fB\-a\fR, disable \fB\-l\fR.
+.TP
+\fB\-D\fR, \fB\-\-dired\fR
+Generate output for Emacs dired mode.
+.TP
+\fB\-\-width\fR=\fICOLS\fR
+Set output width.
+.TP
+\fB\-\-quoting\-style\fR=\fISTYLE\fR
+Quoting style: literal, shell, shell-always, shell-escape, escape, locale, clocale.
+.TP
+\fB\-\-block\-size\fR=\fISIZE\fR
+Block size for sizes (e.g., 1K, 1M, 1G).
+.SS "Hyperlinks"
+.TP
+\fB\-\-hyperlink\fR=\fIWHEN\fR
+Show hyperlinks: always, auto, never.
+.SH CONFIGURATION
+.PP
+\fBli\fR can be configured using a configuration file. The default locations are:
+.TP
+\fB~/.config/li/config.ini\fR
+User configuration file.
+.TP
+\fB/etc/li.conf\fR
+System-wide configuration file.
+.PP
+Example configuration file:
+.PP
+.nf
+[general]
+theme=dark
+show_hidden=false
+long_format=false
+recursive=false
+human_readable=true
+dirs_first=true
+show_icons=true
+show_colors=true
+sort_by=name
+reverse_sort=false
+time_style=long-iso
+enable_git=true
+
+[colors]
+dir_color=blue
+file_color=white
+exec_color=green
+link_color=cyan
+special_color=yellow
+.fi
+.SH COLOR OUTPUT
+.PP
+\fBli\fR supports ANSI color output for various file types:
+.TP
+\fBDirectories\fR
+Blue (bold)
+.TP
+\fBSymlinks\fR
+Cyan
+.TP
+\fBExecutables\fR
+Green (bold)
+.TP
+\fBSockets\fR
+Magenta
+.TP
+\fBPipes\fR
+Yellow
+.TP
+\fBHidden files\fR
+Dim gray
+.TP
+\fBBroken symlinks\fR
+Bright red
+.SH FILE TYPE ICONS
+.PP
+\fBli\fR displays file type icons using Nerd Fonts compatible symbols:
+.TP
+\fBDirectories\fR
+📁 (or )
+.TP
+\fBFiles\fR
+📄 (or )
+.TP
+\fBCode files\fR
+C++, Python, Java, etc.
+.TP
+\fBImages\fR
+🖼️
+.TP
+\fBAudio\fR
+🎵
+.TP
+\fBVideo\fR
+🎬
+.TP
+\fBArchives\fR
+📦
+.TP
+\fBExecutables\fR
+⚙️
+.TP
+\fBSymlinks\fR
+🔗
+.SH ENVIRONMENT
+.TP
+\fBCOLUMNS\fR
+Override the default column width.
+.TP
+\fBTERM\fR
+Terminal type for color detection.
+.TP
+\fBHOME\fR
+User's home directory for config file lookup.
+.SH EXIT STATUS
+.TP
+\fB0\fR
+Success.
+.TP
+\fB1\fR
+Minor errors (e.g., cannot access directory).
+.TP
+\fB2\fR
+Serious errors (e.g., cannot read command line options).
+.SH EXAMPLES
+.PP
+List current directory:
+.RS
+.B li
+.RE
+.PP
+List specific directory with long format:
+.RS
+.B li -l /usr/bin
+.RE
+.PP
+List with human readable sizes:
+.RS
+.B li -lh
+.RE
+.PP
+Recursive listing:
+.RS
+.B li -R
+.RE
+.PP
+Tree view:
+.RS
+.B li -k /usr
+.RE
+.PP
+Zebra striped listing:
+.RS
+.B li -z
+.RE
+.PP
+Show git status:
+.RS
+.B li --git
+.RE
+.PP
+Sort by size:
+.RS
+.B li --sort=size
+.RE
+.PP
+Sort by modification time:
+.RS
+.B li --sort=time
+.RE
+.SH AUTHOR
+Written by Lotus-OS Core.
+.SH BUGS
+Report bugs at the project repository.
+.SH COPYRIGHT
+Copyright (c) 2025 Lotus-OS Core.
+License MIT: <https://opensource.org/licenses/MIT>.
+.SH SEE ALSO
+.BR ls (1),
+.BR tree (1),
+.BR find (1)
